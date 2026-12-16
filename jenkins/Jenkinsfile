@@ -25,7 +25,7 @@ pipeline {
                     }
              }
 
-             Stage('Bugtracker frontend-Unit Test'){
+             stage('Bugtracker frontend-Unit Test'){
                 agent{
                     docker{
                         image 'node:20-alpine'
