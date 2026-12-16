@@ -12,6 +12,7 @@ pipeline {
                 
                 environment {
                         GOCACHE = "${WORKSPACE}/.cache/go-build"
+                        GOMODCACHE = "${WORKSPACE}/.cache/go-mod"
                      }
 
                 steps {
