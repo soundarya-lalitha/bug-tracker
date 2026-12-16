@@ -4,11 +4,15 @@ pipeline {
     stages {
         stage('Bugtracker-Unit Test') {
             agent{
-                docker {
-                    image 'snakee/golang-junit:1.21'
-                    reuseNode true
+                    docker {
+                        image 'snakee/golang-junit:1.21'
+                        reuseNode true
+                    }
                 }
-            }
+                
+                environment {
+                        GOCACHE = "${WORKSPACE}/.cache/go-build"
+                     }
 
                 steps {
 
