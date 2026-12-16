@@ -3,13 +3,15 @@ pipeline {
 
     stages {
         stage('Bugtracker-Unit Test') {
-            steps {
+                steps {
 
-                dir('bugtracker-backend') {
-                    go test -v ./...
-                }
+                        dir('bugtracker-backend') 
+                        {
+                           sh  'go test -v ./...'
+                        }
                 
-            }
+                    }
+             }
         }
-    }
 }
+
