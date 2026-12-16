@@ -2,11 +2,13 @@ pipeline {
     agent any
 
     stages {
-        stage('Hello') {
+        stage('Bugtracker-Unit Test') {
             steps {
-                echo 'Hello World'
-                sh'echo "Hellooo Jenkinsoo"'
-                sh 'date'
+
+                dir('bugtracker') {
+                    go test -v ./...
+                }
+                
             }
         }
     }
